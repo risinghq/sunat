@@ -27,7 +27,7 @@
   "dependencies": {
     "@cantoo/fontkit": "^2.0.12",
     "@cantoo/pdf-lib": "^2.11.1",
-    "@xmldom/xmldom": "^0.8.15",
+    "@xmldom/xmldom": "^0.9.12",
     "fflate": "^0.8.4",
     "qrcode": "^1.5.4",
     "xml-crypto": "^6.4.0",

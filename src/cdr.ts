@@ -1,4 +1,4 @@
-import { DOMParser } from "@xmldom/xmldom";
+import { DOMParser, type Element } from "@xmldom/xmldom";
 
 import { unzipTexts } from "./zip";
 
@@ -41,6 +41,7 @@ export function readCdr(zip: Uint8Array): Cdr {
   const numeric = Number(code);
 
   const root = doc.documentElement;
+  if (!root) throw new Error("The CDR has no root element");
   const notes: string[] = [];
   for (let node = root.firstChild; node; node = node.nextSibling) {
     const element = node as Element;

@@ -1,4 +1,4 @@
-import { DOMParser } from "@xmldom/xmldom";
+import { DOMParser, type Element } from "@xmldom/xmldom";
 
 import { escapeXml } from "./xml";
 
@@ -69,7 +69,7 @@ export type SoapOutcome =
  * a SOAP envelope at all.
  */
 export function parseSoapResponse(text: string): SoapOutcome {
-  const doc = new DOMParser({ errorHandler: () => {} }).parseFromString(
+  const doc = new DOMParser({ onError: () => {} }).parseFromString(
     text,
     "text/xml",
   );
