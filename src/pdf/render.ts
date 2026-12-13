@@ -8,10 +8,13 @@ import type { ReceiptFonts } from "./receipt";
  * signed XML. Every figure and the QR content come from the stored document,
  * so the page shows what was signed even if the composer changes later.
  */
-export function renderReceiptPdf(
+export async function renderReceiptPdf(
   doc: StoredDocument,
   signedXml: string,
   fonts: ReceiptFonts,
-): Promise<Uint8Array> {
-  return renderReceipt(doc, digestValueOf(signedXml), fonts);
+): Promise<Uint8Array<ArrayBuffer>> {
+  // pdf-lib types its bytes as ArrayBufferLike, which a Worker's Response and
+  // Blob refuse; the copy is a plain ArrayBuffer.
+  const bytes = await renderReceipt(doc, digestValueOf(signedXml), fonts);
+  return new Uint8Array(bytes);
 }
