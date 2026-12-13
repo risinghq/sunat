@@ -8,17 +8,19 @@
     "url": "git+https://github.com/risinghq/sunat.git"
   },
   "files": [
-    "src"
+    "dist"
   ],
   "type": "module",
   "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts",
-    "./document": "./src/document.ts",
-    "./pdf": "./src/pdf/index.ts"
+    ".": "./dist/index.js",
+    "./document": "./dist/document.js",
+    "./pdf": "./dist/pdf.js"
   },
   "scripts": {
-    "check": "bun run secrets && bun run lint && bun run typecheck && bun run test",
+    "build": "tsdown",
+    "prepack": "tsdown",
+    "check": "bun run secrets && bun run lint && bun run typecheck && bun run test && bun run build",
     "secrets": "gitleaks git --no-banner --redact",
     "lint": "oxlint --deny-warnings && oxfmt --check",
     "fix": "oxlint --fix && oxfmt",
@@ -39,6 +41,7 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
+    "tsdown": "^0.23.10",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }

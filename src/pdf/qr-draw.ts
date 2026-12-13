@@ -1,10 +1,6 @@
 // Vector squares, not a raster image or a QR web service: no network fetch at
 // render time, and it stays crisp printed at any size.
 
-// The reference makes a consumer's compiler load the declaration too. An
-// import cannot load an ambient module declaration.
-// oxlint-disable-next-line typescript/triple-slash-reference
-/// <reference path="./qrcode-core.d.ts" />
 import { rgb } from "@cantoo/pdf-lib";
 import type { PDFPage } from "@cantoo/pdf-lib";
 import { create } from "qrcode/lib/core/qrcode.js";

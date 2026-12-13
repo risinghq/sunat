@@ -71,8 +71,30 @@ labels with no Node import, for code that also runs in a browser.
 ```sh
 bun install
 bun run check
+bun run build                                         # dist/: the JS and types the package exports
 SUNAT_BETA=1 bunx vitest run test/sunat-beta.test.ts   # sends two receipts to SUNAT beta
 ```
 
 The certificate under `fixtures/` is a self-signed test key. It is not valid for
 production.
+
+`test/ubl-greenter.test.ts` compares the XML with files that Greenter 5.4.0
+produced for the same data, after canonicalisation. The one difference is the
+signature id, which is `SignatureSP` here and `GREENTER-SIGN` there.
+
+## Sources
+
+- Endpoints: `SunatEndpoints.php` in
+  [thegreenter/greenter](https://github.com/thegreenter/greenter), package `ws`.
+- Beta credentials: the demo in
+  [thegreenter/gr-demo](https://github.com/thegreenter/gr-demo), `src/Util.php`,
+  and the `gre-api` test in thegreenter/greenter.
+- XML namespaces and structure: the `invoice2.1.xml.twig` and
+  `notacr2.1.xml.twig` templates in the `xml` package of thegreenter/greenter.
+- SOAP namespace `http://service.sunat.gob.pe`, `urn:sendBill` and the
+  WS-Security user token: `SoapClient.php` and `WSSESecurityHeader.php` in the
+  `ws` package.
+- Fault codes:
+  [thegreenter/gr-xcodes](https://github.com/thegreenter/gr-xcodes),
+  `CodeErrors.xml`.
+- QR content: `QrRender.php` in thegreenter/greenter.
