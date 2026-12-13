@@ -1,8 +1,4 @@
-export * from "./draft";
-export * from "./totals";
-export { amountInWords, round2, round10 } from "./money";
-export { amount, limaParts } from "./format";
-export { DOC_TYPE_LABELS, buyerDocLabel } from "./labels";
+export * from "./document";
 export { buildUbl, SIGNATURE_ID } from "./ubl";
 export { digestValueOf, signXml, verifyXml } from "./sign";
 export type { SigningCredentials } from "./sign";

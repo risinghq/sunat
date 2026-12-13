@@ -48,6 +48,9 @@ const pdf = await renderReceiptPdf(doc, signed.xml, { regular, bold });
 The package ships no fonts. Pass the bytes of a regular and a bold TrueType or
 OpenType face.
 
+`@risinghq/sunat/document` holds the draft schema, totals, amounts in words and
+labels with no Node import, for code that also runs in a browser.
+
 ## Rules it applies
 
 - A factura above S/700 for a service taxed with IGV carries detracción at 12%.
