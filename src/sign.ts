@@ -1,4 +1,4 @@
-import { DOMParser } from "@xmldom/xmldom";
+import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
 import { SignedXml } from "xml-crypto";
 
 import { SIGNATURE_ID } from "./ubl";
@@ -49,7 +49,8 @@ export function verifyXml(signedXml: string, certificatePem: string): boolean {
   const signatures = doc.getElementsByTagNameNS(DSIG_NS, "Signature");
   if (signatures.length !== 1) return false;
   const verifier = new SignedXml({ publicCert: certificatePem });
-  verifier.loadSignature(signatures[0]!);
+  // The serialized node: xml-crypto types its Node from lib.dom, which xmldom 0.9 does not satisfy.
+  verifier.loadSignature(new XMLSerializer().serializeToString(signatures[0]!));
   try {
     return verifier.checkSignature(signedXml);
   } catch {
