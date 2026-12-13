@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+# A self-signed key made for the tests. SUNAT's beta takes any certificate.
+[[allowlists]]
+description = "test signing key"
+paths = ['''^fixtures/test-issuer-NOT-FOR-PRODUCTION\.key\.pem$''']

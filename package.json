@@ -1,0 +1,45 @@
+{
+  "name": "@risinghq/sunat",
+  "version": "0.1.0",
+  "description": "Peruvian electronic receipts for SUNAT: UBL 2.1, XML signature, SOAP delivery, CDR and the printed PDF. Runs on Node and Cloudflare Workers.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/risinghq/sunat.git"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./pdf": "./src/pdf/index.ts"
+  },
+  "scripts": {
+    "check": "bun run secrets && bun run lint && bun run typecheck && bun run test",
+    "secrets": "gitleaks git --no-banner --redact",
+    "lint": "oxlint --deny-warnings && oxfmt --check",
+    "fix": "oxlint --fix && oxfmt",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cantoo/fontkit": "^2.0.12",
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@xmldom/xmldom": "^0.8.15",
+    "fflate": "^0.8.4",
+    "qrcode": "^1.5.4",
+    "xml-crypto": "^6.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
