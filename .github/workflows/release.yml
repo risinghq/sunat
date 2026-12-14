@@ -3,6 +3,9 @@ name: release
 on:
   push:
     tags: ["v*"]
+  # A pull request packs the release, so a broken package shows before the
+  # tag. publish --dry-run would fail on any version already on npm.
+  pull_request:
 
 permissions:
   contents: read
@@ -24,6 +27,7 @@ jobs:
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
       - name: Tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
         run:
           test "v$(node -p 'require("./package.json").version')" =
           "$GITHUB_REF_NAME"
@@ -32,7 +36,11 @@ jobs:
       - run: bun run check
       # prepack builds dist with tsdown. A version already on
       # npm is skipped, so a re-run of the tag passes.
+      - name: Pack without publishing
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: npm pack --dry-run
       - name: Publish to npm
+        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           version=$(node -p 'require("./package.json").version')
           if npm view "@risinghq/sunat@$version" version > /dev/null 2>&1; then
