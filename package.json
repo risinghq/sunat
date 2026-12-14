@@ -17,6 +17,9 @@
     "./document": "./dist/document.js",
     "./pdf": "./dist/pdf.js"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsdown",
     "prepack": "tsdown",

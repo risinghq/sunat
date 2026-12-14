@@ -82,6 +82,13 @@ production.
 produced for the same data, after canonicalisation. The one difference is the
 signature id, which is `SignatureSP` here and `GREENTER-SIGN` there.
 
+## Release
+
+Bump `version` in `package.json`, merge it, then push an annotated tag:
+`git tag -m v0.2.0 v0.2.0 && git push origin v0.2.0`. `release.yml` checks that
+the tag matches the version, runs `bun run check` and publishes through npm
+trusted publishing, so no npm token is stored.
+
 ## Sources
 
 - Endpoints: `SunatEndpoints.php` in
