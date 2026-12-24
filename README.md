@@ -51,6 +51,19 @@ OpenType face.
 `@risinghq/sunat/document` holds the draft schema, totals, amounts in words and
 labels with no Node import, for code that also runs in a browser.
 
+`lookupRuc` reads a buyer's registered name and fiscal address, so nobody types
+them:
+
+```ts
+import { lookupRuc } from "@risinghq/sunat";
+
+const taxpayer = await lookupRuc("20131312955"); // null when SUNAT has no such RUC
+```
+
+It throws `SunatTransportError` when SUNAT does not answer. It asks a public
+form at `ww1.sunat.gob.pe` that needs no credentials. SUNAT publishes no
+contract for it, so treat an outage as normal.
+
 ## Rules it applies
 
 - A factura above S/700 for a service taxed with IGV carries detracción at 12%.
