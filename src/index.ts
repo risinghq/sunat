@@ -17,6 +17,8 @@ export type {
   SunatAdapterConfig,
 } from "./adapter";
 export type { SolCredentials } from "./soap";
+export { lookupRuc } from "./ruc";
+export type { RucLookupConfig, Taxpayer } from "./ruc";
 export {
   BACKOFF_MS,
   decide,

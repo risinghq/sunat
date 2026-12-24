@@ -1,6 +1,6 @@
 {
   "name": "@risinghq/sunat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Peruvian electronic receipts for SUNAT: UBL 2.1, XML signature, SOAP delivery, CDR and the printed PDF. Runs on Node and Cloudflare Workers.",
   "license": "MIT",
   "repository": {

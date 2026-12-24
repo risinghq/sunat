@@ -222,6 +222,7 @@ export const receiptDraftSchema = z
 export type ReceiptDraft = z.infer<typeof receiptDraftSchema>;
 export type ReceiptDraftInput = z.input<typeof receiptDraftSchema>;
 export type DraftLine = ReceiptDraft["lines"][number];
+export type Address = z.infer<typeof addressSchema>;
 export type Issuer = ReceiptDraft["issuer"];
 export type Buyer = ReceiptDraft["buyer"];
 export type CreditNoteRef = NonNullable<ReceiptDraft["creditNote"]>;
